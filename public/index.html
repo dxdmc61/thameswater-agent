@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thames Water — Agentic Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-droplet"></div>
+        <span class="logo-text">Thames Water</span>
+        <span class="logo-badge">AI Agent</span>
+      </div>
+      <nav class="main-nav">
+        <a href="#" class="nav-link active" data-section="home">Home</a>
+        <a href="#" class="nav-link" data-section="account">My Account</a>
+        <a href="#" class="nav-link" data-section="help">Help & Advice</a>
+        <a href="#" class="nav-link" data-section="about">About Us</a>
+      </nav>
+      <div class="header-actions">
+        <span class="user-pill">
+          <span class="user-dot"></span>
+          Sarah Johnson
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ALERT BANNER -->
+  <div class="alert-banner">
+    <span class="alert-icon">ℹ</span>
+    <span>Charges are changing from April 2026. <button class="alert-link" onclick="sendQuick('Tell me about the April 2026 price changes')">Find out more →</button></span>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Your water, <em>your way.</em></h1>
+      <p class="hero-sub">Ask me anything — I can pay bills, report problems, submit readings, and more. Just like the website, but conversational.</p>
+      <div class="quick-chips">
+        <button class="chip" onclick="sendQuick('Pay my bill')">💳 Pay bill</button>
+        <button class="chip" onclick="sendQuick('Report a water leak')">🔧 Report problem</button>
+        <button class="chip" onclick="sendQuick('Submit my meter reading')">📊 Meter reading</button>
+        <button class="chip" onclick="sendQuick('I am moving home')">🏠 Moving home</button>
+        <button class="chip" onclick="sendQuick('I need help paying my bill')">🆘 Financial help</button>
+        <button class="chip" onclick="sendQuick('Water saving tips')">💧 Save water</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="account-card">
+        <div class="ac-header">
+          <div class="ac-avatar">SJ</div>
+          <div>
+            <div class="ac-name">Sarah Johnson</div>
+            <div class="ac-num">Account #TW-2847391</div>
+          </div>
+          <span class="ac-status">Active</span>
+        </div>
+        <div class="ac-row">
+          <span class="ac-label">Current bill</span>
+          <span class="ac-val ac-bill">£89.42</span>
+        </div>
+        <div class="ac-row">
+          <span class="ac-label">Due date</span>
+          <span class="ac-val">28 April 2026</span>
+        </div>
+        <div class="ac-row">
+          <span class="ac-label">Last meter read</span>
+          <span class="ac-val">1847 m³</span>
+        </div>
+        <div class="ac-row">
+          <span class="ac-label">Direct Debit</span>
+          <span class="ac-val ac-green">✓ Active</span>
+        </div>
+        <button class="ac-btn" onclick="sendQuick('Show me my full account details and recent billing history')">View full account →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-wrap">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-group">
+        <div class="sg-title">Account & Billing</div>
+        <button class="sb-item" onclick="sidebarClick(this,'My Account Overview')">
+          <span class="sb-icon">👤</span><span>My Account</span>
+        </button>
+        <button class="sb-item" onclick="sidebarClick(this,'Pay my water bill now')">
+          <span class="sb-icon">💳</span><span>Pay Bill</span>
+        </button>
+        <button class="sb-item" onclick="sidebarClick(this,'Submit a meter reading - my latest reading')">
+          <span class="sb-icon">📊</span><span>Meter Reading</span>
+        </button>
+        <button class="sb-item" onclick="sidebarClick(this,'Understand my bill - show me a full breakdown')">
+          <span class="sb-icon">📄</span><span>Understand My Bill</span>
+        </button>
+        <button class="sb-item" onclick="sidebarClick(this,'Set up or manage my Direct Debit')">
+          <span class="sb-icon">🔄</span><span>Direct Debit</span>
+        </button>
+        <button class="sb-item" onclick="sidebarClick(this,'I am moving home')">
+          <span class="sb-icon">🏠</span><span>Moving Home</span>
+        </button>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sg-title">Help & Support</div>
+        <button class="sb-item" onclick="sidebarClick(this,'Report a water leak or problem')">
+          <span class="sb-icon">🔧</span><span>Report a Problem</span>
+        </button>
+        <button class="sb-item" onclick="sidebarClick(this,'Is there a water supply interruption or outage in my area?')">
+          <span class="sb-icon">🚰</span><span>Supply Issues</span>
+        </button>
+        <button class="sb-item" onclick="sidebarClick(this,'Priority Services Register - sign me up for extra support')">
+          <span class="sb-icon">⭐</span><span>Priority Services</span>
+        </button>
+        <button class="sb-item" onclick="sidebarClick(this,'I am struggling to pay my water bill - what help is available?')">
+          <span class="sb-icon">🆘</span><span>Financial Help</span>
+        </button>
+        <button class="sb-item" onclick="sidebarClick(this,'Water saving tips and how to reduce my water usage')">
+          <span class="sb-icon">💧</span><span>Save Water</span>
+        </button>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sg-title">About Thames Water</div>
+        <button class="sb-item" onclick="sidebarClick(this,'Tell me about Thames Water biggest infrastructure upgrade and investment')">
+          <span class="sb-icon">🏗️</span><span>Our Biggest Upgrade</span>
+        </button>
+        <button class="sb-item" onclick="sidebarClick(this,'Thames Water leakage performance and environmental targets')">
+          <span class="sb-icon">📈</span><span>Performance</span>
+        </button>
+        <button class="sb-item" onclick="sidebarClick(this,'April 2026 price changes - why are charges going up?')">
+          <span class="sb-icon">💰</span><span>Our Charges</span>
+        </button>
+      </div>
+
+      <div class="service-status">
+        <div class="ss-title">Service Status</div>
+        <div class="ss-row"><span class="ss-dot green"></span>Water supply — Normal</div>
+        <div class="ss-row"><span class="ss-dot green"></span>Online services — Online</div>
+        <div class="ss-row"><span class="ss-dot amber"></span>Fulham Road — Planned works</div>
+      </div>
+    </aside>
+
+    <!-- CHAT PANEL -->
+    <section class="chat-panel">
+      <div class="chat-topbar">
+        <div class="chat-agent-info">
+          <div class="agent-avatar">TW</div>
+          <div>
+            <div class="agent-name">Thames Water Agent</div>
+            <div class="agent-sub">Powered by Claude AI · Always available</div>
+          </div>
+        </div>
+        <button class="clear-btn" onclick="clearChat()">Clear chat</button>
+      </div>
+
+      <div class="messages" id="messages">
+        <!-- Welcome message -->
+        <div class="msg agent">
+          <div class="msg-avatar agent">TW</div>
+          <div class="msg-content">
+            <div class="msg-bubble">
+              Hello, Sarah! 👋 I'm your Thames Water AI Agent.<br><br>
+              I can do everything the Thames Water website does — pay bills, report problems, submit meter readings, manage your account, and much more. Just tell me what you need in plain English.<br><br>
+              How can I help you today?
+            </div>
+            <div class="msg-suggestions">
+              <button class="sugg-btn" onclick="sendQuick('Pay my bill')">Pay my bill</button>
+              <button class="sugg-btn" onclick="sendQuick('Submit meter reading')">Meter reading</button>
+              <button class="sugg-btn" onclick="sendQuick('Report a problem')">Report problem</button>
+              <button class="sugg-btn" onclick="sendQuick('Show my account')">My account</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-area">
+        <div class="input-wrap">
+          <textarea
+            id="userInput"
+            class="chat-input"
+            placeholder="Ask me anything about your water account…"
+            rows="1"
+            onkeydown="handleKey(event)"
+            oninput="autoResize(this)"
+          ></textarea>
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()" title="Send">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <div class="input-hint">Press Enter to send · Shift+Enter for new line · This is a demo with dummy data</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <div class="footer-logo">
+          <div class="logo-droplet small"></div>
+          Thames Water
+        </div>
+        <p class="footer-desc">Thames Water Utilities Limited. Registered in England and Wales. Serving 16 million customers.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-title">Quick Links</div>
+        <button class="footer-link" onclick="sendQuick('Contact Thames Water')">Contact Us</button>
+        <button class="footer-link" onclick="sendQuick('Priority Services Register')">Priority Services</button>
+        <button class="footer-link" onclick="sendQuick('Developer services information')">Developer Services</button>
+        <button class="footer-link" onclick="sendQuick('Property searches')">Property Searches</button>
+      </div>
+      <div class="footer-col">
+        <div class="footer-title">Help</div>
+        <button class="footer-link" onclick="sendQuick('Water saving tips')">Save Water</button>
+        <button class="footer-link" onclick="sendQuick('Report a water leak')">Report a Leak</button>
+        <button class="footer-link" onclick="sendQuick('I cannot afford my water bill')">Affordability Help</button>
+        <button class="footer-link" onclick="sendQuick('Accessible contact options')">Accessibility</button>
+      </div>
+      <div class="footer-col">
+        <div class="footer-title">AI Agent Status</div>
+        <div class="footer-status">
+          <span class="status-dot"></span>
+          Agent online
+        </div>
+        <p class="footer-note">This is an agentic demo built on Thames Water's public website content. All account data is simulated.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Thames Water Utilities Limited · Company No. 02366661</span>
+      <span>AI Agent Demo — Built with Claude Sonnet</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
