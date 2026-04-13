@@ -5,6 +5,14 @@ const API_URL = '/api/chat';
 let conversationHistory = [];
 let isLoading = false;
 
+// ─── GET USER FROM URL ──────────────────────────────────────────
+// Pulls ?user=X from address bar. Defaults to 0 (Sarah Johnson)
+function getUserIndex() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const userParam = urlParams.get('user');
+  return userParam ? parseInt(userParam) : 0;
+}
+
 // ─── SEND MESSAGE ───────────────────────────────────────────────
 async function sendMessage() {
   const input = document.getElementById('userInput');
@@ -26,7 +34,10 @@ async function sendMessage() {
     const res = await fetch(API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: conversationHistory })
+      body: JSON.stringify({ 
+        messages: conversationHistory,
+        userIndex: getUserIndex() // Added: Sends current user to backend
+      })
     });
 
     if (!res.ok) {
@@ -45,7 +56,7 @@ async function sendMessage() {
     removeTyping();
     console.error('Chat error:', err);
     appendAgentMsg(
-      "I'm having trouble connecting right now. Please try again in a moment.\n\nIf the problem persists, make sure your `ANTHROPIC_API_KEY` environment variable is set in Vercel."
+      "I'm having trouble connecting to the local agent right now. Please check if your Vercel function is running correctly."
     );
   }
 
@@ -60,7 +71,7 @@ function appendUserMsg(text) {
   const div = document.createElement('div');
   div.className = 'msg user';
   div.innerHTML = `
-    <div class="msg-avatar user">SJ</div>
+    <div class="msg-avatar user">U</div>
     <div class="msg-content">
       <div class="msg-bubble">${escapeHtml(text)}</div>
     </div>
@@ -131,7 +142,7 @@ function clearChat() {
       <div class="msg-avatar agent">TW</div>
       <div class="msg-content">
         <div class="msg-bubble">
-          Chat cleared. Hello again, Sarah! How can I help you?
+          Chat history cleared. How can I help you with your account today?
         </div>
         <div class="msg-suggestions">
           <button class="sugg-btn" onclick="sendQuick('Pay my bill')">Pay my bill</button>
@@ -177,9 +188,8 @@ function renderMarkdown(text) {
     // Headers
     .replace(/^### (.+)$/gm, '<h3>$1</h3>')
     .replace(/^## (.+)$/gm, '<h3>$1</h3>')
-    // Unordered lists — group consecutive list items
+    // Unordered lists
     .replace(/^[-•] (.+)$/gm, '<li>$1</li>')
-    .replace(/(<li>.*<\/li>)/gs, '<ul>$1</ul>')
     // Ordered lists
     .replace(/^\d+\. (.+)$/gm, '<li>$1</li>')
     // Line breaks to paragraphs
@@ -200,7 +210,7 @@ document.querySelectorAll('.nav-link').forEach(link => {
       home: 'Show me a summary of my account',
       account: 'Show me my full account details, bill, and meter reading',
       help: 'What help and advice services are available?',
-      about: 'Tell me about Thames Water, the biggest upgrade, and your performance'
+      about: 'Tell me about Thames Water'
     };
     if (queries[section]) sendQuick(queries[section]);
   });
