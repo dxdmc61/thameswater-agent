@@ -247,6 +247,53 @@
     </div>
   </footer>
 
+  <script>
+    // This must match the order in your chat.js TEST_CUSTOMERS array
+    const MOCK_CUSTOMERS = [
+      { name: "Sarah Johnson", account: "TW-2847391", bill: "£89.42", read: "1847 m³", initial: "SJ" },
+      { name: "Marcus Chen", account: "TW-1122334", bill: "£210.15", read: "4502 m³", initial: "MC" },
+      { name: "Elena Rodriguez", account: "TW-5566778", bill: "£45.20", read: "890 m³", initial: "ER" },
+      { name: "David Thompson", account: "TW-9988776", bill: "£0.00", read: "3120 m³", initial: "DT" },
+      { name: "Priya Patel", account: "TW-4433221", bill: "£112.30", read: "2155 m³", initial: "PP" },
+      { name: "James Wilson", account: "TW-8877665", bill: "£32.10", read: "Unmetered", initial: "JW" },
+      { name: "Linda Harrison", account: "TW-2211443", bill: "£15.00", read: "1420 m³", initial: "LH" },
+      { name: "Samuel Okafor", account: "TW-6655443", bill: "£95.00", read: "560 m³", initial: "SO" },
+      { name: "Chloe Beaumont", account: "TW-3344556", bill: "£156.40", read: "9842 m³", initial: "CB" },
+      { name: "Arthur Jenkins", account: "TW-7788990", bill: "£25.00", read: "120 m³", initial: "AJ" }
+    ];
+
+    function initUser() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const userIndex = parseInt(urlParams.get('user')) || 0;
+      const user = MOCK_CUSTOMERS[userIndex] || MOCK_CUSTOMERS[0];
+
+      // Update Header Pill
+      document.querySelector('.user-pill').innerHTML = `<span class="user-dot"></span> ${user.name}`;
+
+      // Update Account Card
+      document.querySelector('.ac-avatar').innerText = user.initial;
+      document.querySelector('.ac-name').innerText = user.name;
+      document.querySelector('.ac-num').innerText = `Account #${user.account}`;
+      document.querySelector('.ac-bill').innerText = user.bill;
+      
+      // Update Last Meter Read in the card
+      const rows = document.querySelectorAll('.ac-row');
+      rows[2].querySelector('.ac-val').innerText = user.read;
+
+      // Update Chat Welcome Message
+      const welcomeBubble = document.querySelector('.msg-bubble');
+      if (welcomeBubble) {
+        welcomeBubble.innerHTML = `Hello, ${user.name.split(' ')[0]}! 👋 I'm your Thames Water AI Agent.<br><br>I can do everything the Thames Water website does — pay bills, report problems, submit meter readings, manage your account, and much more.<br><br>How can I help you today?`;
+      }
+    }
+
+    // Run on load
+    window.addEventListener('DOMContentLoaded', initUser);
+  </script>
+
+  <script src="app.js"></script>
+</body>
+</html>
   <script src="app.js"></script>
 </body>
 </html>
